@@ -41,9 +41,10 @@ def main():
 
             elif choice == "5":
                 password = input("Enter your password: ")
-                strength, feedback = check_password_strength(password)
+                strength, score, feedback = check_password_strength(password)
 
                 print("Password Strength:", strength)
+                print("Password Score:", score, "/ 6")
 
                 if feedback:
                     print("Suggestions:")
