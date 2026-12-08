@@ -28,3 +28,4 @@ def decrypt_caesar(message, shift):
         raise ValueError("Shift must be an integer.")
 
     return encrypt_caesar(message, -shift)
+

@@ -192,3 +192,4 @@ if __name__ == "__main__":
     test_password_invalid_input()
 
     print("All 15 tests passed successfully!")
+    

@@ -56,3 +56,4 @@ def decrypt_vigenere(message, key):
             result += char
 
     return result
+
