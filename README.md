@@ -129,9 +129,9 @@ This project was developed as a course team project. Add the final team member n
 
 | Team member | Contribution |
 |---|---|
-| Member 1 | Add contribution |
-| Member 2 | Add contribution |
-| Member 3 | Add contribution |
+| Zeiad Helmy | Worked on main ciphering files , main.py file and tests file|
+| Omar Alaa | Worked on caesar cracker , README file and tests file|
+| Yomna Ahmed | Worked on Password checker and tests file|
 
 ## Possible future improvements
 
@@ -139,3 +139,4 @@ This project was developed as a course team project. Add the final team member n
 - Improve the Caesar cracker by checking common words as well as letter frequencies.
 - Add more tests for unusual messages and password inputs.
 - Save results or settings between program runs.
+
