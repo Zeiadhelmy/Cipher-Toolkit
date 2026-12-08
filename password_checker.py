@@ -7,21 +7,18 @@ SPECIAL_CHARS = "!@#$%^&*()-_=+[]{}|;:',.<>?/`~"
 
 
 def check_password_strength(password):
-    """
-    Evaluate password strength based on clear security rules.
-    Returns a tuple: (strength_label, score, feedback_list)
-    """
+    """Check a password and return its strength, score and suggestions."""
     if not isinstance(password, str) or not password:
         raise ValueError("Password must be a non-empty string.")
 
     feedback = []
     score = 0
 
-    # Rule 0: Check against common passwords
+    # Check common passwords first
     if password.lower() in COMMON_PASSWORDS:
         return "Weak", 0, ["Password is too common and easily guessed."]
 
-    # Rule 1: Length check
+    # Check the password length
     if len(password) >= 12:
         score += 2
     elif len(password) >= 8:
@@ -29,31 +26,31 @@ def check_password_strength(password):
     else:
         feedback.append("Use at least 8 characters (12+ recommended).")
 
-    # Rule 2: Uppercase letters
+    # Check for an uppercase letter
     if any(char.isupper() for char in password):
         score += 1
     else:
         feedback.append("Add at least one uppercase letter (A-Z).")
 
-    # Rule 3: Lowercase letters
+    # Check for a lowercase letter
     if any(char.islower() for char in password):
         score += 1
     else:
         feedback.append("Add at least one lowercase letter (a-z).")
 
-    # Rule 4: Digits
+    # Check for a number
     if any(char.isdigit() for char in password):
         score += 1
     else:
         feedback.append("Add at least one number (0-9).")
 
-    # Rule 5: Special characters
+    # Check for a special character
     if any(char in SPECIAL_CHARS for char in password):
         score += 1
     else:
         feedback.append("Add at least one special character (e.g., !, @, #, $).")
 
-    # Determine final strength rating (max score is 6)
+    # Choose the final strength based on the score
     if score <= 2:
         strength = "Weak"
     elif score <= 4:

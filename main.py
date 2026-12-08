@@ -5,7 +5,7 @@ from password_checker import check_password_strength
 
 
 def main():
-    """Run the main menu of the Cipher Toolkit."""
+    """Show the menu and run the selected tool."""
 
     while True:
         print("\n===== CIPHER TOOLKIT =====")
@@ -16,6 +16,8 @@ def main():
         print("5. Vigenere Decryption")
         print("6. Password Strength Checker")
         print("7. Exit")
+        
+
 
         choice = input("Choose an option (1-7): ")
 

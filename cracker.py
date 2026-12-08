@@ -1,6 +1,6 @@
 from caesar import decrypt_caesar
 
-# Average frequency (%) of each letter in standard English text
+# Approximate letter frequencies in English.
 ENGLISH_FREQ = {
     'A': 8.17, 'B': 1.49, 'C': 2.78, 'D': 4.25, 'E': 12.70,
     'F': 2.23, 'G': 2.02, 'H': 6.09, 'I': 6.97, 'J': 0.15,
@@ -11,35 +11,43 @@ ENGLISH_FREQ = {
 }
 
 
+
 def _score_english_text(text):
-    """
-    Score how likely a text is to be valid English based on letter frequencies.
-    """
+    """Compare the letter distribution with English frequencies."""
+
+    letters = [char for char in text.upper() if char in ENGLISH_FREQ]
+    total = len(letters)
+
+    if total == 0:
+        return float("inf")
+
     score = 0.0
-    for char in text.upper():
-        if char in ENGLISH_FREQ:
-            score += ENGLISH_FREQ[char]
+
+    for char, frequency in ENGLISH_FREQ.items():
+        observed = letters.count(char)
+        expected = total * frequency / 100
+
+        score += (observed - expected) ** 2 / expected
+
     return score
 
 
+
 def crack_caesar(ciphertext):
-    """
-    Automatically crack a Caesar Cipher using letter-frequency analysis.
-    Returns a tuple: (best_shift, cracked_message)
-    """
+    """Try every shift and return the most likely message and shift."""
     if not isinstance(ciphertext, str) or not ciphertext.strip():
         raise ValueError("Ciphertext must be a non-empty string.")
 
     best_shift = 0
     best_message = ciphertext
-    highest_score = -1.0
+    lowest_score = float("inf")
 
     for shift in range(26):
         candidate = decrypt_caesar(ciphertext, shift)
         score = _score_english_text(candidate)
 
-        if score > highest_score:
-            highest_score = score
+        if score < lowest_score:
+            lowest_score = score
             best_shift = shift
             best_message = candidate
 
