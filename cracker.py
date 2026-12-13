@@ -51,4 +51,4 @@ def crack_caesar(ciphertext):
             best_shift = shift
             best_message = candidate
 
-    return best_shift, 
+    return best_shift, best_message
